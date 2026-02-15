@@ -21,6 +21,11 @@ let latestOTP = null;
 function extractOTP(text) {
   if (!text) return null;
   const patterns = [
+    // Netflix Indonesia - angka standalone di baris sendiri
+    /Masukkan kode ini untuk masuk[\s\n]+(\d{4,8})/i,
+    /Masukkan kode[\s\n]+(\d{4,8})/i,
+    
+    // Pattern lama (tetap ada untuk compatibility)
     /your sign.?in code is[:\s]+(\d{4,8})/i,
     /kode masuk anda[:\s]+(\d{4,8})/i,
     /verification code[:\s]+(\d{4,8})/i,
@@ -28,6 +33,8 @@ function extractOTP(text) {
     /your code[:\s]+(\d{4,8})/i,
     /kode verifikasi[:\s]+(\d{4,8})/i,
     /code[:\s]+(\d{4,8})/i,
+    
+    // Fallback - angka 4-8 digit di baris sendiri
     /^\s*(\d{4,8})\s*$/m,
   ];
   for (const pattern of patterns) {
