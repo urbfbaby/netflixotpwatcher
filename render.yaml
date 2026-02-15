@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: netflix-otp-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ZOHO_EMAIL
+        sync: false
+      - key: ZOHO_PASSWORD
+        sync: false
+      - key: ACCESS_PIN
+        sync: false
